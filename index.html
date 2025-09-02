@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SummerFuel - Premium Proteins & Nutritional Supplements</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .montserrat {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .summer-gradient {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .protein-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-image {
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+        
+        .nutrition-label {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .shake-animation {
+            animation: shake 0.5s ease-in-out;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-6">
+            <div class="flex items-center justify-between py-4">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-dumbbell text-2xl text-blue-500"></i>
+                    <h1 class="text-2xl font-bold montserrat text-gray-800">Summer<span class="text-blue-500">Fuel</span></h1>
+                </div>
+                
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="text-gray-600 hover:text-blue-500 transition-colors">Home</a>
+                    <a href="#" class="text-gray-600 hover:text-blue-500 transition-colors">Proteins</a>
+                    <a href="#" class="text-gray-600 hover:text-blue-500 transition-colors">Supplements</a>
+                    <a href="#" class="text-gray-600 hover:text-blue-500 transition-colors">Accessories</a>
+                    <a href="#" class="text-gray-600 hover:text-blue-500 transition-colors">Summer Deals</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-600 hover:text-blue-500">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="text-gray-600 hover:text-blue-500 relative">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="absolute -top-2 -right-2 bg-blue-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hidden" id="cartCount">0</span>
+                    </button>
+                    <button class="md:hidden text-gray-600">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5b2a1e0d-7e1b-4a5c-9d7a-5d1e1c0b5a5c.png" alt="Athlete enjoying protein shake at beach during golden hour with fitness equipment and supplement products in the background" class="w-full h-full object-cover" />
+        </div>
+        <div class="absolute inset-0 bg-black bg-opacity-40 z-1"></div>
+        
+        <div class="relative z-2 text-center text-white px-6 max-w-4xl mx-auto">
+            <h2 class="text-4xl md:text-6xl font-bold montserrat mb-6">
+                Fuel Your Summer Fitness
+            </h2>
+            <p class="text-xl md:text-2xl mb-8 opacity-90">
+                Premium proteins and nutritional supplements to power your summer workouts
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-blue-500 hover:bg-blue-600 text-white px-8 py-4 rounded-full font-semibold transition-all transform hover:scale-105">
+                    Shop Summer Deals
+                </button>
+                <button class="border-2 border-white text-white hover:bg-white hover:text-blue-500 px-8 py-4 rounded-full font-semibold transition-all">
+                    Learn More
+                </button>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-2 animate-bounce">
+            <i class="fas fa-chevron-down text-white text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section class="py-20 px-6">
+        <div class="container mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold montserrat text-gray-800 mb-4">
+                    Summer Performance Essentials
+                </h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Everything you need to maximize your summer fitness journey
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="group relative overflow-hidden rounded-2xl card-hover">
+                    <div class="relative h-80">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8a8b0b0a-0b0a-4b0a-8b0a-0b0a0b0a0b0a.png" alt="Assortment of premium protein powders including whey, vegan, and casein proteins in various flavors with shaker bottles" class="w-full h-full object-cover product-image" />
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-6">
+                        <div class="text-white">
+                            <h3 class="text-2xl font-bold mb-2">Protein Powders</h3>
+                            <p class="opacity-90">Build and recover with premium proteins</p>
+                            <button class="mt-4 bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-full text-sm">
+                                Explore
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="group relative overflow-hidden rounded-2xl card-hover">
+                    <div class="relative h-80">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9c9d9e9f-9a9b-9c9d-9e9f-9a9b9c9d9e9f.png" alt="Collection of nutritional supplements including vitamins, pre-workout, BCAA, and creatine products arranged professionally" class="w-full h-full object-cover product-image" />
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-6">
+                        <div class="text-white">
+                            <h3 class="text-2xl font-bold mb-2">Supplements</h3>
+                            <p class="opacity-90">Enhance performance and recovery</p>
+                            <button class="mt-4 bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-full text-sm">
+                                Discover
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="group relative overflow-hidden rounded-2xl card-hover">
+                    <div class="relative h-80">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a1a2a3a4-a5a6-a7a8-a9a0-b1b2b3b4b5b6.png" alt="Fitness accessories including shaker bottles, supplement organizers, and workout gear for summer training" class="w-full h-full object-cover product-image" />
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end p-6">
+                        <div class="text-white">
+                            <h3 class="text-2xl font-bold mb-2">Accessories</h3>
+                            <p class="opacity-90">Complete your fitness toolkit</p>
+                            <button class="mt-4 bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-full text-sm">
+                                Shop Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="py-20 px-6 bg-gray-100">
+        <div class="container mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold montserrat text-gray-800 mb-4">
+                    Summer Best Sellers
+                </h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    The most popular products for summer fitness enthusiasts
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Product 1 -->
+                <div class="product-card group bg-white rounded-2xl p-6 card-hover">
+                    <div class="relative overflow-hidden rounded-lg mb-4 h-60">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c1c2c3c4-c5c6-c7c8-c9c0-d1d2d3d4d5d6.png" alt="Isolate Whey Protein in tropical fruit flavors with 25g protein per serving and summer packaging design" class="w-full h-full object-cover product-image" />
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-blue-500 text-white text-xs px-3 py-1 rounded-full">Bestseller</span>
+                        </div>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-2">Summer Isolate Whey</h3>
+                    <p class="text-gray-600 text-sm mb-4">25g protein • Tropical flavors</p>
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="text-blue-500 font-bold">$49.99</span>
+                            <span class="text-gray-400 text-sm line-through ml-2">$59.99</span>
+                        </div>
+                        <button class="bg-gray-100 hover:bg-blue-500 hover:text-white p-2 rounded-full transition-all add-to-cart">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card group bg-white rounded-2xl p-6 card-hover">
+                    <div class="relative overflow-hidden rounded-lg mb-4 h-60">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e1e2e3e4-e5e6-e7e8-e9e0-f1f2f3f4f5f6.png" alt="Pre-Workout Energizer with tropical burst flavor and caffeine-free energy boost for summer workouts" class="w-full h-full object-cover product-image" />
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-2">Tropical Pre-Workout</h3>
+                    <p class="text-gray-600 text-sm mb-4">Energy boost • Caffeine-free</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-blue-500 font-bold">$39.99</span>
+                        <button class="bg-gray-100 hover:bg-blue-500 hover:text-white p-2 rounded-full transition-all add-to-cart">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card group bg-white rounded-2xl p-6 card-hover">
+                    <div class="relative overflow-hidden rounded-lg mb-4 h-60">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/g1g2g3g4-g5g6-g7g8-g9g0-h1h2h3h4h5h6.png" alt="Vegan Protein Blend with plant-based proteins in summer berry flavors and eco-friendly packaging" class="w-full h-full object-cover product-image" />
+                        <div class="absolute top-4 right-4">
+                            <span class="bg-green-500 text-white text-xs px-3 py-1 rounded-full">Vegan</span>
+                        </div>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-2">Plant-Based Protein</h3>
+                    <p class="text-gray-600 text-sm mb-4">20g protein • Berry flavors</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-blue-500 font-bold">$54.99</span>
+                        <button class="bg-gray-100 hover:bg-blue-500 hover:text-white p-2 rounded-full transition-all add-to-cart">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="product-card group bg-white rounded-2xl p-6 card-hover">
+                    <div class="relative overflow-hidden rounded-lg mb-4 h-60">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/i1i2i3i4-i5i6-i7i8-i9i0-j1j2j3j4j5j6.png" alt="Recovery BCAA Supplement with electrolyte support and hydration formula for post-workout summer recovery" class="w-full h-full object-cover product-image" />
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-2">Summer Recovery BCAA</h3>
+                    <p class="text-gray-600 text-sm mb-4">Hydration • Electrolytes</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-blue-500 font-bold">$34.99</span>
+                        <button class="bg-gray-100 hover:bg-blue-500 hover:text-white p-2 rounded-full transition-all add-to-cart">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button class="border-2 border-blue-500 text-blue-500 hover:bg-blue-500 hover:text-white px-8 py-3 rounded-full font-semibold transition-all">
+                    View All Products
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nutrition Benefits -->
+    <section class="py-20 px-6 protein-gradient text-white">
+        <div class="container mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold montserrat mb-4">
+                    Summer Nutrition Benefits
+                </h2>
+                <p class="text-white opacity-90 max-w-2xl mx-auto">
+                    Why proper nutrition is essential for summer fitness success
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-2xl p-8 text-center">
+                    <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-heart text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Hydration Support</h3>
+                    <p class="opacity-90">Essential electrolytes to keep you hydrated during summer workouts</p>
+                </div>
+                
+                <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-2xl p-8 text-center">
+                    <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-bolt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Energy Boost</h3>
+                    <p class="opacity-90">Sustained energy for longer, more effective summer training sessions</p>
+                </div>
+                
+                <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-2xl p-8 text-center">
+                    <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-muscle text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Muscle Recovery</h3>
+                    <p class="opacity-90">Faster recovery with premium proteins and amino acids</p>
+                </div>
+                
+                <div class="bg-white bg-opacity-10 backdrop-blur-sm rounded-2xl p-8 text-center">
+                    <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mb-6 mx-auto">
+                        <i class="fas fa-shield-alt text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Immune Support</h3>
+                    <p class="opacity-90">Essential vitamins and minerals to support your immune system</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Summer Deals -->
+    <section class="py-20 px-6 bg-white">
+        <div class="container mx-auto">
+            <div class="bg-summer-gradient rounded-2xl p-12 text-center text-white">
+                <h2 class="text-3xl md:text-4xl font-bold montserrat mb-4">
+                    Summer Special Offer
+                </h2>
+                <p class="text-xl mb-8 opacity-90">
+                    Get 25% off on all summer fitness bundles
+                </p>
+                <div class="flex items-center justify-center space-x-4 mb-8">
+                    <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                        <span class="text-2xl font-bold" id="days">00</span>
+                        <span class="text-sm">Days</span>
+                    </div>
+                    <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                        <span class="text-2xl font-bold" id="hours">00</span>
+                        <span class="text-sm">Hours</span>
+                    </div>
+                    <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                        <span class="text-2xl font-bold" id="minutes">00</span>
+                        <span class="text-sm">Minutes</span>
+                    </div>
+                    <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                        <span class="text-2xl font-bold" id="seconds">00</span>
+                        <span class="text-sm">Seconds</span>
+                    </div>
+                </div>
+                <button class="bg-white text-blue-500 hover:bg-blue-50 px-8 py-4 rounded-full font-semibold transition-all transform hover:scale-105">
+                    Claim Your Discount
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-20 px-6 bg-gray-100">
+        <div class="container mx-auto max-w-4xl">
+            <div class="bg-white rounded-2xl p-12 text-center shadow-xl">
+                <h2 class="text-3xl font-bold montserrat text-gray-800 mb-4">
+                    Stay Summer Strong
+                </h2>
+                <p class="text-gray-600 mb-8">
+                    Subscribe for exclusive summer fitness tips, new product launches, and special offers
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                    <input 
+                        type="email" 
+                        placeholder="Your email address" 
+                        class="flex-1 px-6 py-3 border border-gray-300 rounded-full focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    />
+                    <button class="bg-blue-500 hover:bg-blue-600 text-white px-8 py-3 rounded-full font-semibold transition-all">
+                        Subscribe
+                    </button>
+                </div>
+                
+                <p class="text-sm text-gray-500 mt-4">
+                    Get nutrition tips and summer workout guides delivered to your inbox
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <i class="fas fa-dumbbell text-2xl text-blue-400"></i>
+                        <h3 class="text-2xl font-bold montserrat">Summer<span class="text-blue-400">Fuel</span></h3>
+                    </div>
+                    <p class="text-gray-400 mb-6">
+                        Premium proteins and nutritional supplements for your summer fitness journey.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-blue-400 transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-blue-400 transition-colors">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-blue-400 transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-blue-400 transition-colors">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-6">Products</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Whey Protein</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Vegan Protein</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Pre-Workout</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">BCAA</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Vitamins</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-6">Support</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Shipping & Returns</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Nutrition Guide</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">FAQ</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-6">Contact Info</h4>
+                    <div class="space-y-3 text-gray-400">
+                        <p><i class="fas fa-envelope mr-2"></i> support@summerfuel.com</p>
+                        <p><i class="fas fa-phone mr-2"></i> +1 (555) 123-4567</p>
+                        <p><i class="fas fa-map-marker-alt mr-2"></i> 123 Fitness Street, Miami, FL</p>
+                        <p><i class="fas fa-clock mr-2"></i> Mon-Fri: 9AM-6PM EST</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+                <p class="text-gray-400">
+                    © 2024 SummerFuel. All rights reserved. Premium supplements for summer fitness.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Shopping cart functionality
+        const cartItems = [];
+        let cartCount = 0;
+        
+        // Add to cart buttons
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const product = this.closest('.product-card');
+                const productName = product.querySelector('h3').textContent;
+                const productPrice = product.querySelector('.text-blue-500').textContent;
+                
+                cartItems.push({
+                    name: productName,
+                    price: productPrice
+                });
+                
+                cartCount++;
+                updateCartCount();
+                
+                // Show confirmation animation
+                this.classList.add('shake-animation');
+                const originalHtml = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check"></i>';
+                this.classList.add('bg-green-500');
+                this.classList.remove('hover:bg-blue-500');
+                
+                setTimeout(() => {
+                    this.innerHTML = originalHtml;
+                    this.classList.remove('bg-green-500', 'shake-animation');
+                    this.classList.add('hover:bg-blue-500');
+                }, 2000);
+            });
+        });
+        
+        function updateCartCount() {
+            const cartCountElement = document.getElementById('cartCount');
+            if (cartCountElement) {
+                cartCountElement.textContent = cartCount;
+                cartCountElement.classList.remove('hidden');
+            }
+        }
+        
+        // Countdown timer
+        function updateCountdown() {
+            const now = new Date();
+            const endDate = new Date(now.getFullYear(), 7, 31); // August 31st
+            const difference = endDate - now;
+            
+            if (difference > 0) {
+                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+                
+                document.getElementById('days').textContent = days.toString().padStart(2, '0');
+                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            }
+        }
+        
+        // Initialize countdown
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        
+        // Newsletter form focus effect
+        const newsletterForm = document.querySelector('input[type="email"]');
+        if (newsletterForm) {
+            newsletterForm.addEventListener('focus', function() {
+                this.parentElement.classList.add('ring-2', 'ring-blue-500', 'rounded-full');
+            });
+            
+            newsletterForm.addEventListener('blur', function() {
+                this.parentElement.classList.remove('ring-2', 'ring-blue-500', 'rounded-full');
+            });
+        }
+        
+        // Initialize cart count
+        updateCartCount();
+    </script>
+</body>
+</html>
